@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.4 — prerelease
+
+- Fixed generated `about:blank` detours before approved app navigations when
+  the app entry and destination have different paths or query strings. Other
+  invalid navigations now identify the affected case and step.
+- Updated the hosted dilution demo to explain when a positive concentration or
+  volume becomes too small to represent after unit conversion.
+
 ## 0.1.3 — prerelease
 
 - Updated IOQ authoring guidance to check result visibility and the submitted
