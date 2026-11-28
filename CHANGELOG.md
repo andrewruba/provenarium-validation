@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.5 — prerelease
+
+- Added IOQ authoring guidance to give independent checks their own setup and
+  case so an early failure cannot hide a separate defect.
+- Expanded the shared Sample ID hint to explain trimming, allowed characters,
+  and case-sensitive uniqueness within a workspace. The hint is associated
+  with the field for assistive technology.
+
 ## 0.1.4 — prerelease
 
 - Fixed generated `about:blank` detours before approved app navigations when
