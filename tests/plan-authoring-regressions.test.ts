@@ -227,6 +227,7 @@ it('supplies exact source bindings and runtime rules and normalizes an unambiguo
   expect(input.runtime_contract.locator_syntax).toContain('match: text');
   expect(input.runtime_contract.navigation).toContain('Do not use about:blank');
   expect(input.runtime_contract.submission_checks).toContain('identifies the submitted record');
+  expect(input.runtime_contract.case_isolation).toContain('stops at the first failed check');
   expect(input.runtime_contract).toHaveProperty('anonymous_access');
   expect(input.runtime_contract).toHaveProperty('artifact_rules');
 });

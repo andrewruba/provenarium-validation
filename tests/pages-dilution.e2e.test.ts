@@ -51,6 +51,26 @@ afterAll(async () => {
   if (root) await rm(root, { recursive: true, force: true });
 });
 
+it.each(['correct', 'faulty'])('explains the Sample ID rules in the %s build', async (mode) => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.goto(`${base}/${mode}/`);
+    const hint = page.locator('#sampleId + .hint');
+    expect(await hint.isVisible()).toBe(true);
+    const hintId = await hint.getAttribute('id');
+    expect(hintId).toBeTruthy();
+    expect(await page.getByLabel('Sample ID').getAttribute('aria-describedby')).toBe(hintId);
+    const guidance = (await hint.innerText()).replace(/\s+/g, ' ');
+    expect(guidance).toContain('Outer whitespace is trimmed');
+    expect(guidance).toContain('1 to 32 ASCII letters, digits, periods, hyphens, or underscores');
+    expect(guidance).toContain('first character must be a letter or digit');
+    expect(guidance).toContain('case-sensitive and must be unique in this workspace');
+  } finally {
+    await browser.close();
+  }
+});
+
 it.each(['correct', 'faulty'])(
   'shows unreadable storage as unavailable in the %s build',
   async (mode) => {

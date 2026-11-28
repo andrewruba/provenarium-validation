@@ -87,10 +87,13 @@
                     name="sampleId"
                     type="text"
                     autocomplete="off"
+                    aria-describedby="sample-id-hint"
                     placeholder="e.g. BUFFER-001"
                   />
-                  <p class="hint">
-                    A unique ID of up to 32 letters, numbers, periods, hyphens, or underscores.
+                  <p class="hint" id="sample-id-hint">
+                    Outer whitespace is trimmed. Use 1 to 32 ASCII letters, digits, periods,
+                    hyphens, or underscores. The first character must be a letter or digit. IDs
+                    are case-sensitive and must be unique in this workspace.
                   </p>
                 </div>
                 <div class="concentrations">

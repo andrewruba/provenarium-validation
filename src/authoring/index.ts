@@ -644,6 +644,8 @@ export async function generatePlan(
           'Use only HTTP(S) pages on the approved origin. For a persistence check that needs a fresh document, navigate through the approved app entry when its path or query differs from the destination, or restart a named persistent profile. Do not use about:blank or other browser-internal URLs.',
         submission_checks:
           'After a submission expected to succeed, assert that the result is visible and, when the UI exposes a record identifier, that it identifies the submitted record. Put these assertions before any assertions that read result values so hidden or stale output cannot satisfy the check.',
+        case_isolation:
+          'Start each case with its own setup and assume it stops at the first failed check. Separate independently testable behaviors when one failure would hide another. For example, verify an export from records prepared with known-good inputs so a unit conversion defect cannot prevent the export comparison.',
         source_syntax:
           'Copy an exact source from obligation_sources, such as URS-001/statement, URS-001/details/0, or URS-001/table. Read its authoritative text in the matching requirement in urs; the catalog lists bindings without duplicating their content. Do not use free-form clause labels.',
         input_references:
